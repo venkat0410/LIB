@@ -735,7 +735,28 @@
           </div>
           <div class="card-body">
             <div class="calc-steps mb-24">
-              <span class="step-label">Reference:</span> Flutef Industries equipment wire table, Type EE / 1000 Vac values. Drill sizing evaluates conductor criteria (A) and insulation criteria (B), then uses the larger requirement.
+              <span class="step-label">Reference:</span> Flutef Industries equipment wire table (Types ET 250V / E 600V / EE 1000V). Wire selection and drill sizing evaluate both conductor criteria (A) and insulation criteria (B), then use the larger requirement.
+            </div>
+            <div class="form-row-3 mb-16">
+              <div class="form-group">
+                <label>Component Name / Number</label>
+                <input type="text" class="form-control" id="wiringComponentName" placeholder="e.g. DC-DC Converter / U1" />
+              </div>
+              <div class="form-group">
+                <label>Wire Voltage Rating</label>
+                <select class="form-control" id="wiringVoltageType">
+                  <option value="EE" selected>Type EE — 1000 Vac (AWG 6–26/28)</option>
+                  <option value="E">Type E — 600 Vac (AWG 10–26/28)</option>
+                  <option value="ET">Type ET — 250 Vac (AWG 20–26/28)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Least Wiring Option (Max AWG)</label>
+                <select class="form-control" id="wiringLeastAwg">
+                  <option value="26" selected>26 AWG (Standard Least Option)</option>
+                  <option value="28">28 AWG (Allow Fine Signal Wire)</option>
+                </select>
+              </div>
             </div>
             <div class="component-entries" id="wiringPinEntries">
               <!-- Dynamically populated -->
@@ -746,7 +767,7 @@
         <div class="card mb-24">
           <div class="card-header">
             <h3><span class="card-icon">R</span> Wiring Recommendation Report</h3>
-            <button class="btn btn-secondary btn-sm" id="downloadWiringReportBtn">Download CSV</button>
+            <button class="btn btn-secondary btn-sm" id="downloadWiringReportBtn">Export Excel (.xlsx)</button>
           </div>
           <div class="card-body">
             <div class="table-wrapper">
@@ -768,10 +789,11 @@
                     <th>Total Diameter</th>
                     <th>Required PCB Drill</th>
                     <th>Recommended Solder Pad</th>
+                    <th>Remarks</th>
                   </tr>
                 </thead>
                 <tbody id="wiringResultBody">
-                  <tr><td colspan="15" style="text-align:center;color:var(--text-muted);padding:40px;">Add converter pins and click Calculate Wiring to see recommendations.</td></tr>
+                  <tr><td colspan="16" style="text-align:center;color:var(--text-muted);padding:40px;">Add converter pins and click Calculate Wiring to see recommendations.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1180,6 +1202,8 @@
 <!-- Toast container -->
 <div class="toast-container" id="toastContainer"></div>
 
+<script src="wiring_awg_rules.js"></script>
+<script src="wiring_excel_export.js"></script>
 <script src="script.js"></script>
 <script src="pth_pad_stack_workstation.js"></script>
 <script src="bga_land_calculator.js"></script>

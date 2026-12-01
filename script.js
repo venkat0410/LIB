@@ -1084,40 +1084,73 @@ function saveConversion(label, from, to) {
 // ============================================================
 
 const AWG_WIRE_DATABASE = [
-  { awg: 32, strandAwg: "7/40", strandDia: "7/0.08 mm", conductorDiaMm: 0.24, insulationDiaMm: 1.11, currentA: 0.7, partNo: "200C-740" },
-  { awg: 30, strandAwg: "7/38", strandDia: "7/0.10 mm", conductorDiaMm: 0.30, insulationDiaMm: 1.16, currentA: 1.0, partNo: "200C-738" },
-  { awg: 28, strandAwg: "1/28", strandDia: "1/0.32 mm", conductorDiaMm: 0.32, insulationDiaMm: 1.19, currentA: 2.1, partNo: "200C-28" },
-  { awg: 28, strandAwg: "7/36", strandDia: "7/0.13 mm", conductorDiaMm: 0.38, insulationDiaMm: 1.24, currentA: 2.1, partNo: "200C-736", preferred: true },
-  { awg: 26, strandAwg: "1/26", strandDia: "1/0.40 mm", conductorDiaMm: 0.40, insulationDiaMm: 1.27, currentA: 3.0, partNo: "200C-26" },
-  { awg: 26, strandAwg: "7/34", strandDia: "7/0.16 mm", conductorDiaMm: 0.48, insulationDiaMm: 1.34, currentA: 3.0, partNo: "200C-734" },
-  { awg: 26, strandAwg: "19/38", strandDia: "19/0.10 mm", conductorDiaMm: 0.51, insulationDiaMm: 1.34, currentA: 3.0, partNo: "200C-1938", preferred: true },
-  { awg: 24, strandAwg: "1/24", strandDia: "1/0.51 mm", conductorDiaMm: 0.51, insulationDiaMm: 1.37, currentA: 4.0, partNo: "200C-124" },
-  { awg: 24, strandAwg: "7/32", strandDia: "7/0.20 mm", conductorDiaMm: 0.60, insulationDiaMm: 1.47, currentA: 4.0, partNo: "200C-732" },
-  { awg: 22, strandAwg: "19/36", strandDia: "19/0.13 mm", conductorDiaMm: 0.65, insulationDiaMm: 1.57, currentA: 7.0, partNo: "200C-1936", preferred: true },
-  { awg: 22, strandAwg: "1/22", strandDia: "1/0.64 mm", conductorDiaMm: 0.64, insulationDiaMm: 1.52, currentA: 7.3, partNo: "200C-122" },
-  { awg: 22, strandAwg: "7/30", strandDia: "7/0.25 mm", conductorDiaMm: 0.75, insulationDiaMm: 1.62, currentA: 7.3, partNo: "200C-730" },
-  { awg: 22, strandAwg: "19/34", strandDia: "19/0.16 mm", conductorDiaMm: 0.80, insulationDiaMm: 1.62, currentA: 7.3, partNo: "200C-1934", preferred: true },
-  { awg: 20, strandAwg: "1/20", strandDia: "1/0.81 mm", conductorDiaMm: 0.81, insulationDiaMm: 1.67, currentA: 11.0, partNo: "200C-120" },
-  { awg: 20, strandAwg: "7/28", strandDia: "7/0.32 mm", conductorDiaMm: 0.96, insulationDiaMm: 1.82, currentA: 11.0, partNo: "200C-728" },
-  { awg: 20, strandAwg: "19/32", strandDia: "19/0.20 mm", conductorDiaMm: 1.00, insulationDiaMm: 1.82, currentA: 11.0, partNo: "200C-1932", preferred: true },
-  { awg: 18, strandAwg: "1/18", strandDia: "1/1.02 mm", conductorDiaMm: 1.02, insulationDiaMm: 1.93, currentA: 11.0, partNo: "200C-118" },
-  { awg: 18, strandAwg: "7/26", strandDia: "7/0.40 mm", conductorDiaMm: 1.22, insulationDiaMm: 2.13, currentA: 16.0, partNo: "200C-726" },
-  { awg: 18, strandAwg: "19/30", strandDia: "19/0.25 mm", conductorDiaMm: 1.25, insulationDiaMm: 2.13, currentA: 16.0, partNo: "200C-1930", preferred: true },
-  { awg: 16, strandAwg: "19/29", strandDia: "19/0.29 mm", conductorDiaMm: 1.45, insulationDiaMm: 2.41, currentA: 22.0, partNo: "200C-1929", preferred: true },
-  { awg: 16, strandAwg: "19/28", strandDia: "19/0.32 mm", conductorDiaMm: 1.50, insulationDiaMm: 2.54, currentA: 26.0, partNo: "200C-1928" },
-  { awg: 14, strandAwg: "19/27", strandDia: "19/0.36 mm", conductorDiaMm: 1.80, insulationDiaMm: 2.89, currentA: 22.0, partNo: "200C-1927", preferred: true },
-  { awg: 13, strandAwg: "19/26", strandDia: "19/0.40 mm", conductorDiaMm: 2.00, insulationDiaMm: 3.02, currentA: 35.0, partNo: "200C-1926" },
-  { awg: 12, strandAwg: "19/25", strandDia: "19/0.45 mm", conductorDiaMm: 2.25, insulationDiaMm: 3.37, currentA: 41.0, partNo: "200C-1925" },
-  { awg: 12, strandAwg: "37/28", strandDia: "37/0.32 mm", conductorDiaMm: 2.24, insulationDiaMm: 3.23, currentA: 41.0, partNo: "200C-3728" },
-  { awg: 11, strandAwg: "19/24", strandDia: "19/0.50 mm", conductorDiaMm: 2.50, insulationDiaMm: 3.58, currentA: 45.0, partNo: "200C-1924" },
-  { awg: 10, strandAwg: "19/22", strandDia: "19/0.65 mm", conductorDiaMm: 3.25, insulationDiaMm: 4.34, currentA: 55.0, partNo: "200C-1922" },
-  { awg: 10, strandAwg: "37/26", strandDia: "37/0.40 mm", conductorDiaMm: 2.80, insulationDiaMm: 3.88, currentA: 50.0, partNo: "200C-3726" },
-  { awg: 8, strandAwg: "133/29", strandDia: "133/0.29 mm", conductorDiaMm: 4.29, insulationDiaMm: 5.56, currentA: 75.0, partNo: "200C-13329" },
-  { awg: 6, strandAwg: "133/27", strandDia: "133/0.36 mm", conductorDiaMm: 5.41, insulationDiaMm: 6.93, currentA: 100.0, partNo: "200C-13327" },
+  { awg: 32, strandAwg: "7/40", strandDia: "7/0.08 mm", conductorDiaMm: 0.24, insulationDiaMm: 1.11, currentA: 0.7, partNo: "200C-740",
+    variants: { ET: { partNo: "200A-740", insMinMm: 0.50, insMaxMm: 0.60 }, E: { partNo: "200B-740", insMinMm: 0.66, insMaxMm: 0.86 }, EE: { partNo: "200C-740", insMinMm: 0.91, insMaxMm: 1.11 } } },
+  { awg: 30, strandAwg: "1/30", strandDia: "1/0.25 mm", conductorDiaMm: 0.25, insulationDiaMm: 1.11, currentA: 1.0, partNo: "200C-130",
+    variants: { ET: { partNo: "200A-130", insMinMm: 0.50, insMaxMm: 0.60 }, E: { partNo: "200B-130", insMinMm: 0.66, insMaxMm: 0.86 }, EE: { partNo: "200C-130", insMinMm: 0.91, insMaxMm: 1.11 } } },
+  { awg: 30, strandAwg: "7/38", strandDia: "7/0.10 mm", conductorDiaMm: 0.30, insulationDiaMm: 1.16, currentA: 1.0, partNo: "200C-738",
+    variants: { ET: { partNo: "200A-738", insMinMm: 0.55, insMaxMm: 0.66 }, E: { partNo: "200B-738", insMinMm: 0.71, insMaxMm: 0.91 }, EE: { partNo: "200C-738", insMinMm: 0.96, insMaxMm: 1.16 } } },
+  { awg: 28, strandAwg: "1/28", strandDia: "1/0.32 mm", conductorDiaMm: 0.32, insulationDiaMm: 1.19, currentA: 2.1, partNo: "200C-128",
+    variants: { ET: { partNo: "200A-128", insMinMm: 0.58, insMaxMm: 0.68 }, E: { partNo: "200B-128", insMinMm: 0.73, insMaxMm: 0.93 }, EE: { partNo: "200C-128", insMinMm: 0.99, insMaxMm: 1.19 } } },
+  { awg: 28, strandAwg: "7/36", strandDia: "7/0.13 mm", conductorDiaMm: 0.38, insulationDiaMm: 1.24, currentA: 2.1, partNo: "200C-736", preferred: true,
+    variants: { ET: { partNo: "200A-736", insMinMm: 0.63, insMaxMm: 0.73 }, E: { partNo: "200B-736", insMinMm: 0.78, insMaxMm: 0.99 }, EE: { partNo: "200C-736", insMinMm: 1.04, insMaxMm: 1.24 } } },
+  { awg: 26, strandAwg: "1/26", strandDia: "1/0.40 mm", conductorDiaMm: 0.40, insulationDiaMm: 1.27, currentA: 3.0, partNo: "200C-126",
+    variants: { ET: { partNo: "200A-126", insMinMm: 0.66, insMaxMm: 0.76 }, E: { partNo: "200B-126", insMinMm: 0.81, insMaxMm: 1.01 }, EE: { partNo: "200C-126", insMinMm: 1.06, insMaxMm: 1.27 } } },
+  { awg: 26, strandAwg: "7/34", strandDia: "7/0.16 mm", conductorDiaMm: 0.48, insulationDiaMm: 1.34, currentA: 3.0, partNo: "200C-734",
+    variants: { ET: { partNo: "200A-734", insMinMm: 0.73, insMaxMm: 0.83 }, E: { partNo: "200B-734", insMinMm: 0.88, insMaxMm: 1.09 }, EE: { partNo: "200C-734", insMinMm: 1.14, insMaxMm: 1.34 } } },
+  { awg: 26, strandAwg: "19/38", strandDia: "19/0.10 mm", conductorDiaMm: 0.51, insulationDiaMm: 1.34, currentA: 3.0, partNo: "200C-1938", preferred: true,
+    variants: { ET: { partNo: "200A-1938", insMinMm: 0.73, insMaxMm: 0.83 }, E: { partNo: "200B-1938", insMinMm: 0.88, insMaxMm: 1.09 }, EE: { partNo: "200C-1938", insMinMm: 1.14, insMaxMm: 1.34 } } },
+  { awg: 24, strandAwg: "1/24", strandDia: "1/0.51 mm", conductorDiaMm: 0.51, insulationDiaMm: 1.37, currentA: 4.0, partNo: "200C-124",
+    variants: { ET: { partNo: "200A-124", insMinMm: 0.76, insMaxMm: 0.86 }, E: { partNo: "200B-124", insMinMm: 0.91, insMaxMm: 1.11 }, EE: { partNo: "200C-124", insMinMm: 1.16, insMaxMm: 1.37 } } },
+  { awg: 24, strandAwg: "7/32", strandDia: "7/0.20 mm", conductorDiaMm: 0.60, insulationDiaMm: 1.47, currentA: 4.0, partNo: "200C-732",
+    variants: { ET: { partNo: "200A-732", insMinMm: 0.86, insMaxMm: 0.96 }, E: { partNo: "200B-732", insMinMm: 1.01, insMaxMm: 1.21 }, EE: { partNo: "200C-732", insMinMm: 1.27, insMaxMm: 1.47 } } },
+  { awg: 24, strandAwg: "19/36", strandDia: "19/0.13 mm", conductorDiaMm: 0.65, insulationDiaMm: 1.47, currentA: 4.0, partNo: "200C-1936", preferred: true,
+    variants: { ET: { partNo: "200A-1936", insMinMm: 0.86, insMaxMm: 0.96 }, E: { partNo: "200B-1936", insMinMm: 1.01, insMaxMm: 1.21 }, EE: { partNo: "200C-1936", insMinMm: 1.27, insMaxMm: 1.47 } } },
+  { awg: 22, strandAwg: "1/22", strandDia: "1/0.64 mm", conductorDiaMm: 0.64, insulationDiaMm: 1.52, currentA: 7.3, partNo: "200C-122",
+    variants: { ET: { partNo: "200A-122", insMinMm: 0.88, insMaxMm: 1.01 }, E: { partNo: "200B-122", insMinMm: 1.04, insMaxMm: 1.27 }, EE: { partNo: "200C-122", insMinMm: 1.29, insMaxMm: 1.52 } } },
+  { awg: 22, strandAwg: "7/30", strandDia: "7/0.25 mm", conductorDiaMm: 0.75, insulationDiaMm: 1.62, currentA: 7.3, partNo: "200C-730",
+    variants: { ET: { partNo: "200A-730", insMinMm: 1.01, insMaxMm: 1.11 }, E: { partNo: "200B-730", insMinMm: 1.16, insMaxMm: 1.37 }, EE: { partNo: "200C-730", insMinMm: 1.42, insMaxMm: 1.62 } } },
+  { awg: 22, strandAwg: "19/34", strandDia: "19/0.16 mm", conductorDiaMm: 0.80, insulationDiaMm: 1.62, currentA: 7.3, partNo: "200C-1934", preferred: true,
+    variants: { ET: { partNo: "200A-1934", insMinMm: 1.01, insMaxMm: 1.11 }, E: { partNo: "200B-1934", insMinMm: 1.16, insMaxMm: 1.37 }, EE: { partNo: "200C-1934", insMinMm: 1.42, insMaxMm: 1.62 } } },
+  { awg: 20, strandAwg: "1/20", strandDia: "1/0.81 mm", conductorDiaMm: 0.81, insulationDiaMm: 1.67, currentA: 11.0, partNo: "200C-120",
+    variants: { ET: { partNo: "200A-120", insMinMm: 1.06, insMaxMm: 1.16 }, E: { partNo: "200B-120", insMinMm: 1.21, insMaxMm: 1.42 }, EE: { partNo: "200C-120", insMinMm: 1.47, insMaxMm: 1.67 } } },
+  { awg: 20, strandAwg: "7/28", strandDia: "7/0.32 mm", conductorDiaMm: 0.96, insulationDiaMm: 1.82, currentA: 11.0, partNo: "200C-728",
+    variants: { ET: { partNo: "200A-728", insMinMm: 1.21, insMaxMm: 1.32 }, E: { partNo: "200B-728", insMinMm: 1.37, insMaxMm: 1.57 }, EE: { partNo: "200C-728", insMinMm: 1.62, insMaxMm: 1.82 } } },
+  { awg: 20, strandAwg: "19/32", strandDia: "19/0.20 mm", conductorDiaMm: 1.00, insulationDiaMm: 1.82, currentA: 11.0, partNo: "200C-1932", preferred: true,
+    variants: { ET: { partNo: "200A-1932", insMinMm: 1.21, insMaxMm: 1.32 }, E: { partNo: "200B-1932", insMinMm: 1.37, insMaxMm: 1.57 }, EE: { partNo: "200C-1932", insMinMm: 1.62, insMaxMm: 1.82 } } },
+  { awg: 18, strandAwg: "1/18", strandDia: "1/1.02 mm", conductorDiaMm: 1.02, insulationDiaMm: 1.93, currentA: 11.0, partNo: "200C-118",
+    variants: { E: { partNo: "200B-118", insMinMm: 1.42, insMaxMm: 1.68 }, EE: { partNo: "200C-118", insMinMm: 1.68, insMaxMm: 1.93 } } },
+  { awg: 18, strandAwg: "7/26", strandDia: "7/0.40 mm", conductorDiaMm: 1.22, insulationDiaMm: 2.13, currentA: 16.0, partNo: "200C-726",
+    variants: { E: { partNo: "200B-726", insMinMm: 1.63, insMaxMm: 1.87 }, EE: { partNo: "200C-726", insMinMm: 1.87, insMaxMm: 2.13 } } },
+  { awg: 18, strandAwg: "19/30", strandDia: "19/0.25 mm", conductorDiaMm: 1.25, insulationDiaMm: 2.13, currentA: 16.0, partNo: "200C-1930", preferred: true,
+    variants: { E: { partNo: "200B-1930", insMinMm: 1.63, insMaxMm: 1.87 }, EE: { partNo: "200C-1930", insMinMm: 1.87, insMaxMm: 2.13 } } },
+  { awg: 16, strandAwg: "19/29", strandDia: "19/0.29 mm", conductorDiaMm: 1.45, insulationDiaMm: 2.41, currentA: 22.0, partNo: "200C-1929", preferred: true,
+    variants: { E: { partNo: "200B-1929", insMinMm: 1.85, insMaxMm: 2.20 }, EE: { partNo: "200C-1929", insMinMm: 2.10, insMaxMm: 2.41 } } },
+  { awg: 15, strandAwg: "19/28", strandDia: "19/0.32 mm", conductorDiaMm: 1.60, insulationDiaMm: 2.54, currentA: 26.0, partNo: "200C-1928",
+    variants: { E: { partNo: "200B-1928", insMinMm: 1.98, insMaxMm: 2.28 }, EE: { partNo: "200C-1928", insMinMm: 2.26, insMaxMm: 2.54 } } },
+  { awg: 14, strandAwg: "19/27", strandDia: "19/0.36 mm", conductorDiaMm: 1.80, insulationDiaMm: 2.89, currentA: 32.0, partNo: "200C-1927", preferred: true,
+    variants: { E: { partNo: "200B-1927", insMinMm: 2.23, insMaxMm: 2.59 }, EE: { partNo: "200C-1927", insMinMm: 2.48, insMaxMm: 2.89 } } },
+  { awg: 13, strandAwg: "19/26", strandDia: "19/0.40 mm", conductorDiaMm: 2.00, insulationDiaMm: 3.02, currentA: 35.0, partNo: "200C-1926",
+    variants: { E: { partNo: "200B-1926", insMinMm: 2.43, insMaxMm: 2.74 }, EE: { partNo: "200C-1926", insMinMm: 2.66, insMaxMm: 3.02 } } },
+  { awg: 12, strandAwg: "19/25", strandDia: "19/0.45 mm", conductorDiaMm: 2.25, insulationDiaMm: 3.37, currentA: 41.0, partNo: "200C-1925",
+    variants: { E: { partNo: "200B-1925", insMinMm: 2.71, insMaxMm: 3.07 }, EE: { partNo: "200C-1925", insMinMm: 2.97, insMaxMm: 3.37 } } },
+  { awg: 12, strandAwg: "37/28", strandDia: "37/0.32 mm", conductorDiaMm: 2.24, insulationDiaMm: 3.32, currentA: 41.0, partNo: "200C-3728",
+    variants: { E: { partNo: "200B-3728", insMinMm: 2.66, insMaxMm: 3.02 }, EE: { partNo: "200C-3728", insMinMm: 2.92, insMaxMm: 3.32 } } },
+  { awg: 11, strandAwg: "19/24", strandDia: "19/0.50 mm", conductorDiaMm: 2.50, insulationDiaMm: 3.58, currentA: 45.0, partNo: "200C-1924",
+    variants: { E: { partNo: "200B-1924", insMinMm: 2.99, insMaxMm: 3.30 }, EE: { partNo: "200C-1924", insMinMm: 3.20, insMaxMm: 3.58 } } },
+  { awg: 10, strandAwg: "19/22", strandDia: "19/0.65 mm", conductorDiaMm: 3.25, insulationDiaMm: 4.34, currentA: 55.0, partNo: "200C-1922",
+    variants: { E: { partNo: "200B-1922", insMinMm: 3.73, insMaxMm: 4.03 }, EE: { partNo: "200C-1922", insMinMm: 3.96, insMaxMm: 4.34 } } },
+  { awg: 10, strandAwg: "37/26", strandDia: "37/0.40 mm", conductorDiaMm: 2.80, insulationDiaMm: 3.88, currentA: 50.0, partNo: "200C-3726",
+    variants: { E: { partNo: "200B-3726", insMinMm: 3.22, insMaxMm: 3.58 }, EE: { partNo: "200C-3726", insMinMm: 3.47, insMaxMm: 3.88 } } },
+  { awg: 8, strandAwg: "133/29", strandDia: "133/0.29 mm", conductorDiaMm: 4.29, insulationDiaMm: 5.56, currentA: 75.0, partNo: "200C-13329",
+    variants: { EE: { partNo: "200C-13329", insMinMm: 5.05, insMaxMm: 5.56 } } },
+  { awg: 6, strandAwg: "133/27", strandDia: "133/0.36 mm", conductorDiaMm: 5.41, insulationDiaMm: 6.93, currentA: 100.0, partNo: "200C-13327",
+    variants: { EE: { partNo: "200C-13327", insMinMm: 6.42, insMaxMm: 6.93 } } },
 ];
 
 let wiringPinCounter = 0;
 let currentWiringResults = [];
+let currentWiringExportData = { rows: [], componentName: "", leastAwg: 26, voltageType: "EE" };
 
 function roundUpEvenMil(valueMil) {
   const rounded = Math.ceil(valueMil);
@@ -1153,85 +1186,183 @@ function addWiringPinEntry(pin = {}) {
   container.appendChild(entry);
 }
 
-function selectWireForCurrent(currentA) {
-  const suitable = AWG_WIRE_DATABASE
-    .filter((wire) => wire.currentA >= currentA)
-    .sort((a, b) =>
-      (a.preferred === b.preferred ? 0 : a.preferred ? -1 : 1) ||
-      a.currentA - b.currentA ||
-      a.conductorDiaMm - b.conductorDiaMm
-    );
-
-  if (suitable.length > 0) return { wire: suitable[0], status: "OK" };
-
-  return {
-    wire: AWG_WIRE_DATABASE[AWG_WIRE_DATABASE.length - 1],
-    status: "Input current exceeds listed Flutef table range",
-  };
-}
-
 function calculateWiringOptions() {
   const entries = document.querySelectorAll(".wiring-entry");
+  const componentName = (document.getElementById("wiringComponentName")?.value || "").trim();
+  const voltageType = document.getElementById("wiringVoltageType")?.value || "EE";
+  const leastAwg = parseInt(document.getElementById("wiringLeastAwg")?.value || "26", 10);
+
   const rows = [];
+  const exportRows = [];
   const steps = [];
+  let hasInvalid = false;
 
   entries.forEach((entry, index) => {
     const pinNo = entry.querySelector('[data-field="pinNo"]').value.trim() || `${index + 1}`;
     const pinName = entry.querySelector('[data-field="pinName"]').value.trim() || `Pin ${index + 1}`;
-    const currentA = parseFloat(entry.querySelector('[data-field="currentA"]').value);
+    const currentRaw = entry.querySelector('[data-field="currentA"]').value.trim();
+    const currentA = currentRaw === "" ? null : parseFloat(currentRaw);
     const pinDiaRaw = parseFloat(entry.querySelector('[data-field="pinDiaMm"]').value);
     const pinDiaMm = !isNaN(pinDiaRaw) && pinDiaRaw > 0 ? pinDiaRaw : 0;
 
-    if (isNaN(currentA) || currentA <= 0) return;
+    if (currentRaw !== "" && (isNaN(currentA) || currentA < 0)) {
+      hasInvalid = true;
+      rows.push({
+        pinNo,
+        pinName,
+        inputCurrentA: currentRaw,
+        pinDia: pinDiaMm ? `${pinDiaMm.toFixed(2)} mm` : "—",
+        awg: "—",
+        strands: "—",
+        conductorDia: "—",
+        insulationDia: "—",
+        wireCurrentA: "—",
+        partNo: "—",
+        criteriaA: "—",
+        criteriaB: "—",
+        totalDiameter: "—",
+        requiredDrill: "—",
+        solderPad: "—",
+        status: "Invalid negative/non-numeric current.",
+        isError: true,
+      });
+      exportRows.push({ pinNo, pinName, currentA: 0, pinDiaMm, isUnwired: true, remark: "Invalid current input" });
+      steps.push(`<span class="step-label">${pinNo} - ${pinName}</span>`, `<span style="color:var(--accent-rose);">Invalid current input "${currentRaw}".</span>`, "");
+      return;
+    }
 
-    const selection = selectWireForCurrent(currentA);
+    const selection = validateAndSelectWiring(AWG_WIRE_DATABASE, {
+      currentA,
+      pinDiaMm,
+      leastAwg,
+      voltageType,
+    });
+
+    if (selection.isUnwired) {
+      rows.push({
+        pinNo,
+        pinName,
+        inputCurrentA: "—",
+        pinDia: pinDiaMm ? `${pinDiaMm.toFixed(2)} mm` : "—",
+        awg: "—",
+        strands: "—",
+        conductorDia: "—",
+        insulationDia: "—",
+        wireCurrentA: "—",
+        partNo: "—",
+        criteriaA: "—",
+        criteriaB: "—",
+        totalDiameter: "—",
+        requiredDrill: "—",
+        solderPad: "—",
+        status: selection.status,
+        isError: !selection.valid,
+      });
+      exportRows.push({
+        pinNo,
+        pinName,
+        currentA: 0,
+        pinDiaMm,
+        isUnwired: true,
+        remark: selection.errors.length ? selection.errors.join(" ") : "",
+      });
+      steps.push(`<span class="step-label">${pinNo} - ${pinName}</span>`, `No current specified — kept as reference/unwired pin.`, "");
+      return;
+    }
+
+    if (!selection.valid || !selection.wire) {
+      hasInvalid = true;
+      rows.push({
+        pinNo,
+        pinName,
+        inputCurrentA: currentA.toFixed(2),
+        pinDia: pinDiaMm ? `${pinDiaMm.toFixed(2)} mm` : "Not specified",
+        awg: "INVALID",
+        strands: "—",
+        conductorDia: "—",
+        insulationDia: "—",
+        wireCurrentA: "—",
+        partNo: "—",
+        criteriaA: "—",
+        criteriaB: "—",
+        totalDiameter: "—",
+        requiredDrill: "—",
+        solderPad: "—",
+        status: selection.status,
+        isError: true,
+      });
+      exportRows.push({
+        pinNo,
+        pinName,
+        currentA,
+        pinDiaMm,
+        isUnwired: true,
+        remark: selection.status,
+      });
+      steps.push(`<span class="step-label">${pinNo} - ${pinName}</span>`, `<span style="color:var(--accent-rose);">${selection.status}</span>`, "");
+      return;
+    }
+
     const wire = selection.wire;
-    const conductorCriteriaMm = Math.max(wire.conductorDiaMm * 3, pinDiaMm);
-    const insulationCriteriaMm = Math.max(wire.insulationDiaMm * 2, pinDiaMm);
-    const totalDiameterMm = Math.max(conductorCriteriaMm, insulationCriteriaMm);
-    const requiredDrillRawMil = (totalDiameterMm + 0.2) * MM_TO_MIL;
+    const qty = selection.wireCount || 1;
+    const env = selection.envelope;
+    const requiredDrillRawMil = (env.totalDiameterMm + WIRING_AWG_RULES.drillAllowanceMm) * MM_TO_MIL;
     const requiredDrillMil = roundUpEvenMil(requiredDrillRawMil);
-    const solderPadMil = requiredDrillMil + 20;
-    const governing = insulationCriteriaMm >= conductorCriteriaMm ? "B" : "A";
+    const solderPadMil = requiredDrillMil + WIRING_AWG_RULES.solderPadAdderMil;
+    const governing = env.criteriaBMm >= env.criteriaAMm ? "B" : "A";
 
     rows.push({
       pinNo,
       pinName,
       inputCurrentA: currentA.toFixed(2),
       pinDia: pinDiaMm ? `${pinDiaMm.toFixed(2)} mm` : "Not specified",
-      awg: wire.awg,
+      awg: qty > 1 ? `${qty}x ${wire.awg}` : wire.awg,
       strands: `${wire.strandDia} (${wire.strandAwg})`,
       conductorDia: `${wire.conductorDiaMm.toFixed(2)} mm`,
       insulationDia: `${wire.insulationDiaMm.toFixed(2)} mm`,
-      wireCurrentA: `${wire.currentA.toFixed(1)} A`,
+      wireCurrentA: `${(wire.currentA * qty).toFixed(1)} A`,
       partNo: wire.partNo,
-      criteriaA: `${conductorCriteriaMm.toFixed(2)} mm`,
-      criteriaB: `${insulationCriteriaMm.toFixed(2)} mm`,
-      totalDiameter: `${totalDiameterMm.toFixed(2)} mm (${governing})`,
+      criteriaA: `${env.criteriaAMm.toFixed(2)} mm`,
+      criteriaB: `${env.criteriaBMm.toFixed(2)} mm`,
+      totalDiameter: `${env.totalDiameterMm.toFixed(2)} mm (${governing})`,
       requiredDrill: `${requiredDrillMil.toFixed(0)} mil`,
       solderPad: `${solderPadMil.toFixed(0)} mil`,
       status: selection.status,
+      isError: false,
+    });
+
+    exportRows.push({
+      pinNo,
+      pinName,
+      currentA,
+      pinDiaMm,
+      wireCount: qty,
+      wire,
+      isUnwired: false,
+      remark: selection.status === "OK" ? "" : selection.status,
     });
 
     steps.push(
       `<span class="step-label">${pinNo} - ${pinName}</span>`,
-      `Current ${currentA.toFixed(2)} A selects AWG ${wire.awg}, ${wire.strandDia}, part ${wire.partNo}, rated ${wire.currentA.toFixed(1)} A.`,
-      `A = max(3 x conductor dia, pin dia) = max(${(wire.conductorDiaMm * 3).toFixed(2)}, ${pinDiaMm.toFixed(2)}) = ${conductorCriteriaMm.toFixed(2)} mm.`,
-      `B = max(2 x insulation dia, pin dia) = max(${(wire.insulationDiaMm * 2).toFixed(2)}, ${pinDiaMm.toFixed(2)}) = ${insulationCriteriaMm.toFixed(2)} mm.`,
-      `Total Diameter = larger of A and B = ${totalDiameterMm.toFixed(2)} mm (${governing}).`,
-      `Required PCB Drill = (${totalDiameterMm.toFixed(2)} + 0.20) x 39.3701 = ${requiredDrillRawMil.toFixed(2)} mil, rounded to ${requiredDrillMil.toFixed(0)} mil.`,
+      `Current ${currentA.toFixed(2)} A (${voltageType}, Least ${leastAwg} AWG) selects ${qty > 1 ? `${qty}x ` : ""}AWG ${wire.awg} (${wire.strandDia}), part ${wire.partNo}, rated ${(wire.currentA * qty).toFixed(1)} A.`,
+      `A = max(${3 * qty} x ${wire.conductorDiaMm.toFixed(2)}, ${pinDiaMm.toFixed(2)}) = ${env.criteriaAMm.toFixed(2)} mm.`,
+      `B = max(${2 * qty} x ${wire.insulationDiaMm.toFixed(2)}, ${pinDiaMm.toFixed(2)}) = ${env.criteriaBMm.toFixed(2)} mm.`,
+      `Total Diameter = larger of A and B = ${env.totalDiameterMm.toFixed(2)} mm (${governing}).`,
+      `Required PCB Drill = (${env.totalDiameterMm.toFixed(2)} + 0.20) x 39.3701 = ${requiredDrillRawMil.toFixed(2)} mil, rounded to ${requiredDrillMil.toFixed(0)} mil.`,
       `Recommended Solder Pad = ${requiredDrillMil.toFixed(0)} + 20 = ${solderPadMil.toFixed(0)} mil.`,
-      selection.status === "OK" ? "" : `<span style="color:var(--accent-rose);">${selection.status}</span>`,
+      selection.status === "OK" ? "" : `<span style="color:var(--accent-amber);">${selection.status}</span>`,
       ""
     );
   });
 
   if (rows.length === 0) {
-    showToast("Please enter at least one valid wiring current rating.", "error");
+    showToast("Please add at least one pin entry.", "error");
     return;
   }
 
   currentWiringResults = rows;
+  currentWiringExportData = { rows: exportRows, componentName, leastAwg, voltageType };
+
   document.getElementById("wiringResultBody").innerHTML = rows
     .map(
       (row) => `
@@ -1240,7 +1371,7 @@ function calculateWiringOptions() {
           <td>${row.pinName}</td>
           <td>${row.inputCurrentA}</td>
           <td>${row.pinDia}</td>
-          <td>${row.awg}</td>
+          <td style="${row.isError ? "color:var(--accent-rose);font-weight:700;" : ""}">${row.awg}</td>
           <td>${row.strands}</td>
           <td>${row.conductorDia}</td>
           <td>${row.insulationDia}</td>
@@ -1251,12 +1382,18 @@ function calculateWiringOptions() {
           <td>${row.totalDiameter}</td>
           <td>${row.requiredDrill}</td>
           <td>${row.solderPad}</td>
+          <td style="${row.isError ? "color:var(--accent-rose);" : ""}">${row.status}</td>
         </tr>`
     )
     .join("");
 
   document.getElementById("wiringCalcSteps").innerHTML = steps.join("<br/>");
-  showToast(`Generated ${rows.length} wiring recommendation(s).`, "success");
+  showToast(
+    hasInvalid
+      ? "Calculated with validation errors — check Remarks."
+      : `Generated ${rows.length} wiring row(s).`,
+    hasInvalid ? "error" : "success"
+  );
 }
 
 function csvCell(value) {
@@ -1264,52 +1401,28 @@ function csvCell(value) {
 }
 
 function downloadWiringReport() {
-  if (currentWiringResults.length === 0) {
-    showToast("Calculate wiring options before downloading.", "error");
+  if (!currentWiringExportData.rows || currentWiringExportData.rows.length === 0) {
+    showToast("Calculate wiring options before exporting Excel.", "error");
     return;
   }
 
-  const headers = [
-    "Pin No.",
-    "Pin Name",
-    "Current (A)",
-    "Pin Diameter",
-    "Recommended AWG",
-    "Number of Strands / Strand Diameter",
-    "Conductor Diameter",
-    "Diameter over Insulation",
-    "Wire Current Rating",
-    "Wire Part Number",
-    "Criteria A",
-    "Criteria B",
-    "Total Diameter",
-    "Required PCB Drill Size",
-    "Recommended Solder Pad Size",
-    "Status",
-  ];
+  const xlsxBytes = WiringExcelExport.generateWiringXlsxBytes(currentWiringExportData.rows, {
+    componentName: currentWiringExportData.componentName,
+    leastAwg: currentWiringExportData.leastAwg,
+    voltageType: currentWiringExportData.voltageType,
+  });
 
-  const csvRows = currentWiringResults.map((row) => [
-    row.pinNo,
-    row.pinName,
-    row.inputCurrentA,
-    row.pinDia,
-    row.awg,
-    row.strands,
-    row.conductorDia,
-    row.insulationDia,
-    row.wireCurrentA,
-    row.partNo,
-    row.criteriaA,
-    row.criteriaB,
-    row.totalDiameter,
-    row.requiredDrill,
-    row.solderPad,
-    row.status,
-  ]);
+  const safeName = (currentWiringExportData.componentName || "wiring_option_report")
+    .replace(/[^a-zA-Z0-9_-]+/g, "_")
+    .replace(/^_+|_+$/g, "");
+  const fileName = `${safeName || "wiring_option_report"}.xlsx`;
 
-  const csv = [headers, ...csvRows].map((row) => row.map(csvCell).join(",")).join("\n");
-  downloadFile(csv, "wiring_option_report.csv", "text/csv");
-  showToast("Wiring report downloaded.", "success");
+  downloadFile(
+    xlsxBytes,
+    fileName,
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  );
+  showToast(`Excel report exported (${fileName}).`, "success");
 }
 
 document.getElementById("addWiringPinBtn").addEventListener("click", () => addWiringPinEntry());
